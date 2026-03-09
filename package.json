@@ -1,0 +1,87 @@
+{
+  "name": "pdf-to-jpeg-converter-modern",
+  "version": "1.2.0",
+  "description": "Modern PDF to JPEG converter with beautiful UI",
+  "main": "main.js",
+  "homepage": "https://github.com/theeneshpotluri/pdf-to-jpeg-converter",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "build": "electron-builder",
+    "dist": "electron-builder --publish=never",
+    "postinstall": "node scripts/download-poppler.js",
+    "build-win": "electron-builder --win",
+    "build-all": "electron-builder --win --mac --linux"
+  },
+  "author": {
+    "name": "Theenesh Potluri",
+    "email": "theenesh@example.com"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "pdf-poppler": "^0.2.3",
+    "pdf2image": "^1.2.3"
+  },
+  "keywords": ["pdf", "jpeg", "converter", "electron", "windows"],
+  "build": {
+    "appId": "com.theeneshpotluri.pdf-to-jpeg-converter",
+    "productName": "PDF to JPEG Converter",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "package.json",
+      "node_modules/**/*",
+      "!node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+      "!node_modules/*.d.ts",
+      "!**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "poppler",
+        "to": "poppler",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "publisherName": "Theenesh Potluri",
+      "verifyUpdateCodeSignature": false,
+      "signAndEditExecutable": false,
+      "signDlls": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PDF to JPEG Converter",
+      "differentialPackage": false
+    },
+    "portable": {
+      "artifactName": "PDF-to-JPEG-Converter-Portable-${version}.${ext}"
+    },
+    "forceCodeSigning": false,
+    "electronVersion": "27.3.11"
+  }
+}

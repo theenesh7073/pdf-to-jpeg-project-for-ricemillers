@@ -1,0 +1,302 @@
+still <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>PDF to JPEG Converter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #667eea;
+            font-size: 14px;
+        }
+
+        .content {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h3 {
+            margin-bottom: 15px;
+            color: #2d3748;
+            font-size: 18px;
+        }
+
+        .file-input {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .file-display {
+            flex: 1;
+            padding: 15px;
+            background: #f7fafc;
+            border: 2px dashed #e2e8f0;
+            border-radius: 10px;
+            text-align: center;
+            color: #4a5568;
+        }
+
+        .file-display.has-file {
+            border-color: #667eea;
+            background: #edf2f7;
+        }
+
+        .folder-input {
+            margin-bottom: 20px;
+        }
+
+        .folder-display {
+            padding: 12px;
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #4a5568;
+            word-break: break-all;
+        }
+
+        .folder-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .quality-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .quality-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .quality-option:hover {
+            border-color: #cbd5e0;
+        }
+
+        .quality-option input:checked + label {
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        .btn-convert {
+            width: 100%;
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            font-size: 16px;
+            padding: 16px;
+            font-weight: 600;
+        }
+
+        .btn-convert:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #48bb78;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-weight: 600;
+            color: #48bb78;
+        }
+
+        .results {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📄 PDF to JPEG Converter</h1>
+            <p>Modern • Fast • Beautiful</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h3>Select PDF File</h3>
+                <div class="file-input">
+                    <div class="file-display" id="fileDisplay">
+                        <span id="fileName">No file selected</span>
+                    </div>
+                    <button class="btn btn-primary" id="selectFileBtn">Browse</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Output Settings</h3>
+                
+                <div class="folder-input">
+                    <label>Output Folder:</label>
+                    <div class="folder-display" id="folderDisplay">Loading...</div>
+                    <div class="folder-buttons">
+                        <button class="btn btn-secondary" id="changeFolderBtn">Change</button>
+                        <button class="btn btn-secondary" id="openFolderBtn">Open</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label>Quality (DPI):</label>
+                    <div class="quality-options">
+                        <div class="quality-option">
+                            <input type="radio" name="dpi" value="150" id="dpi150">
+                            <label for="dpi150">150 DPI (Small)</label>
+                        </div>
+                        <div class="quality-option">
+                            <input type="radio" name="dpi" value="300" id="dpi300" checked>
+                            <label for="dpi300">300 DPI (Recommended)</label>
+                        </div>
+                        <div class="quality-option">
+                            <input type="radio" name="dpi" value="600" id="dpi600">
+                            <label for="dpi600">600 DPI (High)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <button class="btn btn-convert" id="convertBtn" disabled>
+                    Convert PDF to JPEG
+                </button>
+
+                <div class="progress" id="progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0%</div>
+                </div>
+
+                <div class="results" id="results">
+                    <h4>Conversion Complete! 🎉</h4>
+                    <p id="resultsText"></p>
+                    <button class="btn btn-primary" id="openOutputBtn" style="margin-top: 15px;">Open Output Folder</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Developed and maintained by <strong>Theenesh Potluri</strong></p>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Poppler binaries (large files, downloaded via scripts/download-poppler.js)
+poppler/
+
+# User settings (personal data)
+settings.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Electron builder cache
+.cache/
